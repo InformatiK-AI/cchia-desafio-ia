@@ -1,0 +1,897 @@
+/* Configuración de la paleta de colores CChIA */
+:root {
+    --cchia-blue-dark: #002D5B;
+    --cchia-blue-medium: #005A9C;
+    --cchia-accent: #00B4E1;
+    --cchia-text-dark: #333333;
+    --cchia-text-light: #5A6A7D;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Estilos personalizados para la aplicación */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: auto; /* Cambio a auto */
+}
+
+body {
+    background-color: #f4f7f6;
+    background-image:
+        linear-gradient(rgba(0, 45, 91, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 45, 91, 0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+    animation: plexus 20s linear infinite;
+}
+
+@keyframes plexus {
+    0% { background-position: 0 0; }
+    100% { background-position: 400px 400px; }
+}
+
+.app-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    box-sizing: border-box;
+}
+
+.screen {
+    width: 100%;
+    height: auto;
+    max-height: 95vh;
+    max-width: 1600px; /* Un límite máximo razonable */
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 1.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(0, 45, 91, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(1rem, 2.5vw, 3rem); /* Padding adaptable */
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Añadir espacio extra en la parte superior para asegurar visibilidad */
+.screen > *:first-child {
+    margin-top: 0.5rem;
+}
+
+.screen.hidden {
+    display: none;
+}
+
+.text-5xl {
+    font-size: clamp(2.5rem, 6vw, 4.5rem); /* Tamaño de fuente adaptable */
+}
+
+.text-4xl {
+    font-size: clamp(2rem, 5vw, 3.5rem); /* Tamaño de fuente adaptable */
+}
+
+.text-3xl {
+    font-size: clamp(1.5rem, 4vw, 2.5rem); /* Tamaño de fuente adaptable */
+}
+
+.text-2xl {
+    font-size: clamp(1.25rem, 3vw, 2rem); /* Tamaño de fuente adaptable */
+}
+
+.text-xl {
+    font-size: clamp(1rem, 2.5vw, 1.5rem); /* Tamaño de fuente adaptable */
+}
+
+.text-lg {
+    font-size: clamp(0.875rem, 2vw, 1.25rem); /* Tamaño de fuente adaptable */
+}
+
+p {
+    font-size: clamp(0.875rem, 2vw, 1.125rem); /* Tamaño de fuente adaptable */
+}
+
+/* Estilos de Componentes CChIA */
+.btn {
+    border-radius: 0.75rem;
+    font-weight: 700;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background-color: var(--cchia-blue-medium);
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--cchia-blue-dark);
+}
+
+.btn-secondary {
+    background-color: #E0E7FF;
+    color: var(--cchia-blue-dark);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: #C7D2FE;
+}
+
+.input-field {
+    width: 100%;
+    max-width: 400px;
+    border: 2px solid #D1D5DB;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    font-size: 1.125rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.input-field:focus {
+    border-color: var(--cchia-blue-medium);
+    box-shadow: 0 0 0 3px rgba(0, 90, 156, 0.2);
+    outline: none;
+}
+
+.game-card {
+    background-color: white;
+    border: 2px solid #E5E7EB;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    height: 100%;
+}
+
+.game-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+    border-color: var(--cchia-accent);
+}
+
+.game-card.selected {
+    border-color: var(--cchia-blue-dark);
+    background-color: #EFF6FF;
+    box-shadow: 0 0 0 3px var(--cchia-blue-dark);
+}
+
+.ranking-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ranking-table th, .ranking-table td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.ranking-table th {
+    background-color: #F9FAFB;
+    color: var(--cchia-text-light);
+    font-weight: 600;
+}
+
+.ranking-table td {
+    color: var(--cchia-text-dark);
+}
+
+.ranking-table tr:last-child td {
+    border-bottom: none;
+}
+
+.ranking-table .current-player-row {
+    background-color: #EFF6FF;
+    font-weight: 700;
+}
+
+.cchia-logo {
+    max-height: 60px;
+    height: auto;
+    width: auto;
+    max-width: 200px;
+    margin-bottom: 1.5rem;
+    object-fit: contain;
+    display: block;
+}
+
+/* Responsive logo sizing */
+@media (max-width: 768px) {
+    .cchia-logo {
+        max-height: 45px;
+        max-width: 160px;
+        margin-bottom: 1rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .cchia-logo {
+        max-height: 70px;
+        max-width: 220px;
+    }
+}
+
+.loader {
+    width: 48px;
+    height: 48px;
+    border: 5px solid var(--cchia-blue-medium);
+    border-bottom-color: transparent;
+    border-radius: 50%;
+    display: inline-block;
+    box-sizing: border-box;
+    animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.gemini-output-box {
+    background-color: #f9fafe;
+    border: 1px solid #e0e7ff;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    text-align: left;
+    max-height: 200px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    font-family: monospace;
+}
+
+.btn-nav {
+    background-color: transparent;
+    color: var(--cchia-text-light);
+    font-size: 0.875rem;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid #D1D5DB; /* light-gray */
+    border-radius: 9999px;
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+}
+
+.btn-nav:hover {
+    background-color: #F3F4F6; /* light gray */
+    color: var(--cchia-text-dark);
+    border-color: #9CA3AF;
+}
+
+/* CSS PARA JUEGO 3 (PRIORITIZER) */
+#impact-matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    border: 2px solid #D1D5DB;
+    border-radius: 0.5rem;
+    width: 100%;
+    position: relative;
+}
+
+.matrix-quadrant {
+    padding: 0.5rem;
+    border: 1px dashed #D1D5DB;
+    position: relative;
+}
+
+.matrix-label {
+    position: absolute;
+    font-weight: 600;
+    color: var(--cchia-text-light);
+    opacity: 0.8;
+    font-size: 0.875rem;
+}
+
+#quad-1 { top: 5px; left: 5px; }
+#quad-2 { top: 5px; right: 5px; text-align: right;}
+#quad-3 { bottom: 5px; left: 5px; }
+#quad-4 { bottom: 5px; right: 5px; text-align: right;}
+
+.drop-zone {
+    height: 100%;
+    width: 100%;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    overflow-y: auto;
+    padding: 1.5rem 0.5rem;
+}
+
+.drop-zone.over {
+    background-color: #EFF6FF;
+}
+
+#impact-items-list {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: flex-start;
+    transition: all 0.3s ease;
+    min-height: 120px;
+    padding: 1rem;
+}
+
+#impact-items-list.accepting-return {
+    background-color: #E0F2FE;
+    border-color: var(--cchia-blue-medium);
+    box-shadow: 0 0 0 3px rgba(0, 90, 156, 0.2);
+}
+
+.impact-item {
+    background-color: white;
+    border: 2px solid var(--cchia-blue-medium);
+    color: var(--cchia-blue-dark);
+    padding: 0.5rem 0.75rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    cursor: grab;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.impact-item:hover {
+    background-color: #f0f4f8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.impact-item.dragging {
+    opacity: 0.5;
+    background-color: #E0E7FF;
+}
+
+/* Estado cuando el item está en la matriz */
+.impact-item.in-matrix {
+    cursor: pointer;
+    background-color: #EFF6FF;
+    border-color: var(--cchia-blue-dark);
+}
+
+.impact-item.in-matrix:hover {
+    background-color: #DBEAFE;
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.impact-item.in-matrix:hover::after {
+    content: '↩️';
+    position: absolute;
+    right: -8px;
+    top: -8px;
+    font-size: 1rem;
+    background-color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Animación de retorno */
+@keyframes return-to-list {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.impact-item.returning {
+    animation: return-to-list 0.3s ease;
+}
+
+/* CSS PARA JUEGO 4 (GENAI CONNECTOR) */
+.genai-item {
+    background-color: white;
+    border: 2px solid #E5E7EB;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+}
+
+.genai-item:hover {
+    border-color: var(--cchia-accent);
+}
+
+.genai-item.selected {
+    border-color: var(--cchia-blue-dark);
+    background-color: #EFF6FF;
+    box-shadow: 0 0 0 3px var(--cchia-blue-dark);
+}
+
+.genai-item.connected {
+    background-color: #F3F4F6;
+    color: var(--cchia-text-light);
+    border-color: #D1D5DB;
+    cursor: not-allowed;
+}
+
+.connector-line {
+    stroke-width: 4px;
+    transition: all 0.3s ease;
+}
+
+.connector-line-correct {
+    stroke: #10B981;
+}
+
+.connector-line-incorrect {
+    stroke: #EF4444;
+}
+
+/* CSS PARA JUEGO 5 (NLP) */
+.timer-bar-bg {
+    width: 100%;
+    height: 10px;
+    background-color: #E5E7EB;
+    border-radius: 9999px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+#nlp-timer-bar {
+    width: 100%;
+    height: 100%;
+    background-color: var(--cchia-blue-medium);
+    transition: width 0.1s linear;
+}
+
+.nlp-ticket-card {
+    background-color: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.nlp-ticket-card p {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 1.125rem;
+    color: #1F2937;
+    line-height: 1.6;
+}
+
+@keyframes pulse-green {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+@keyframes shake-red {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* CSS PARA JUEGO 6 (ANOMALY) */
+#anomaly-timer-bar {
+    width: 100%;
+    height: 100%;
+    background-color: var(--cchia-accent);
+    transition: width 0.1s linear;
+}
+
+#anomaly-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    width: 100%;
+    max-width: 450px;
+    margin: 1rem auto;
+}
+
+.anomaly-item {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-size: cover;
+    background-position: center;
+    border-radius: 0.75rem;
+    border: 4px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    background-color: #f3f4f6;
+}
+
+.anomaly-item:hover {
+    transform: scale(1.05);
+}
+
+.anomaly-item.correct {
+    border-color: #10B981;
+    animation: pulse-green 0.5s;
+}
+
+.anomaly-item.incorrect {
+    border-color: #EF4444;
+    animation: shake-red 0.5s;
+}
+
+/* CSS PARA JUEGO 7 (DATA CLASSIFIER) */
+#data-timer-bar {
+    width: 100%;
+    height: 100%;
+    background-color: var(--cchia-accent);
+    transition: width 0.1s linear;
+}
+
+#data-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    width: 100%;
+    max-width: 450px;
+    margin: 1rem auto;
+}
+
+.data-card {
+    width: 100%;
+    min-height: 60px;
+    background-color: white;
+    border: 2px solid #E5E7EB;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1.125rem;
+    padding: 0.5rem;
+}
+
+.data-card[data-type="good"] {
+    color: var(--cchia-text-dark);
+}
+
+.data-card[data-type="bad"] {
+    color: var(--cchia-text-dark);
+}
+
+.data-card:hover:not(.disabled) {
+    transform: scale(1.05);
+    border-color: var(--cchia-accent);
+}
+
+.data-card.correct {
+    border-color: #10B981;
+    background-color: #ECFDF5;
+    color: #065F46;
+    animation: pulse-green 0.5s;
+}
+
+.data-card.incorrect {
+    border-color: #EF4444;
+    background-color: #FEF2F2;
+    color: #991B1B;
+    animation: shake-red 0.5s;
+}
+
+.data-card.missed {
+    border-color: #F59E0B;
+    background-color: #FFFBEB;
+}
+
+.data-card.disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* --- Dispositivos Pequeños (Móviles) --- */
+@media (max-width: 640px) {
+    .screen {
+        padding: 1rem;
+        border-radius: 1rem;
+    }
+
+    .btn {
+        padding: 0.75rem 1rem;
+        font-size: 0.875rem;
+    }
+
+    .input-field {
+        font-size: 1rem;
+        padding: 0.75rem 1rem;
+    }
+
+    #sector-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+
+    #pain-point-grid {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 0.75rem;
+    }
+
+    #impact-game-ui .flex-col.lg\:flex-row {
+        flex-direction: column;
+    }
+
+    #impact-game-ui .lg\:w-1\/3,
+    #impact-game-ui .lg\:w-2\/3 {
+        width: 100%;
+    }
+
+    #impact-matrix {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(4, 1fr);
+    }
+
+    #genai-game-ui .grid-cols-2 {
+        grid-template-columns: 1fr;
+    }
+
+    #nlp-buttons {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    #anomaly-grid,
+    #data-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+}
+
+/* --- Dispositivos Medianos (Tablets) --- */
+@media (min-width: 641px) and (max-width: 1024px) {
+    .screen {
+        padding: 2rem;
+    }
+
+    #sector-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    #pain-point-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #impact-game-ui .flex-col.lg\:flex-row {
+        flex-direction: column;
+    }
+
+    #impact-game-ui .lg\:w-1\/3,
+    #impact-game-ui .lg\:w-2\/3 {
+        width: 100%;
+    }
+}
+
+/* --- Dispositivos Grandes (Escritorios) --- */
+@media (min-width: 1025px) {
+    /* Los estilos base y de Tailwind ya cubren bien esta área, 
+       pero podemos añadir ajustes finos si es necesario. */
+}
+
+/* ===== LARGE SCREEN RESPONSIVITY (EXISTING) ===== */
+/* Scale up components for larger displays */
+
+@media (min-width: 1280px) {
+    .input-field {
+        max-width: 500px;
+        font-size: 1.25rem;
+        padding: 1rem 1.25rem;
+    }
+
+    .game-card {
+        padding: 2rem;
+    }
+
+    #anomaly-grid,
+    #data-grid {
+        max-width: 550px;
+        gap: 1.25rem;
+    }
+
+    .nlp-ticket-card {
+        max-width: 600px;
+        padding: 2rem;
+    }
+
+    .drop-zone {
+        min-height: 140px;
+    }
+}
+
+@media (min-width: 1440px) {
+    .input-field {
+        max-width: 550px;
+        font-size: 1.375rem;
+    }
+
+    .game-card {
+        padding: 2.5rem;
+    }
+
+    #anomaly-grid,
+    #data-grid {
+        max-width: 650px;
+        gap: 1.5rem;
+    }
+
+    .nlp-ticket-card {
+        max-width: 700px;
+    }
+
+    .data-card {
+        min-height: 70px;
+        font-size: 1.25rem;
+    }
+
+    .drop-zone {
+        min-height: 160px;
+    }
+
+    .cchia-logo {
+        max-height: 80px;
+        max-width: 250px;
+    }
+}
+
+@media (min-width: 1920px) {
+    .input-field {
+        max-width: 650px;
+        font-size: 1.5rem;
+        padding: 1.25rem 1.5rem;
+    }
+
+    .game-card {
+        padding: 3rem;
+    }
+
+    .game-card p {
+        font-size: 1.25rem;
+    }
+
+    .game-card span {
+        font-size: 3.5rem;
+    }
+
+    #anomaly-grid,
+    #data-grid {
+        max-width: 750px;
+        gap: 1.75rem;
+    }
+
+    .nlp-ticket-card {
+        max-width: 800px;
+        padding: 2.5rem;
+    }
+
+    .nlp-ticket-card p {
+        font-size: 1.375rem;
+    }
+
+    .data-card {
+        min-height: 80px;
+        font-size: 1.375rem;
+    }
+
+    .drop-zone {
+        min-height: 180px;
+    }
+
+    .cchia-logo {
+        max-height: 90px;
+        max-width: 280px;
+    }
+
+    .btn {
+        font-size: 1.25rem;
+    }
+
+    .ranking-table th,
+    .ranking-table td {
+        padding: 1rem 1.25rem;
+        font-size: 1.125rem;
+    }
+}
+
+@media (min-width: 2560px) {
+    .input-field {
+        max-width: 800px;
+        font-size: 1.75rem;
+        padding: 1.5rem 2rem;
+    }
+
+    .game-card {
+        padding: 3.5rem;
+    }
+
+    .game-card p {
+        font-size: 1.5rem;
+    }
+
+    .game-card span {
+        font-size: 4rem;
+    }
+
+    #anomaly-grid,
+    #data-grid {
+        max-width: 900px;
+        gap: 2rem;
+    }
+
+    .nlp-ticket-card {
+        max-width: 1000px;
+        padding: 3rem;
+    }
+
+    .nlp-ticket-card p {
+        font-size: 1.5rem;
+    }
+
+    .data-card {
+        min-height: 100px;
+        font-size: 1.5rem;
+    }
+
+    .drop-zone {
+        min-height: 220px;
+    }
+
+    .cchia-logo {
+        max-height: 110px;
+        max-width: 320px;
+    }
+
+    .btn {
+        font-size: 1.5rem;
+    }
+
+    .ranking-table th,
+    .ranking-table td {
+        padding: 1.25rem 1.5rem;
+        font-size: 1.25rem;
+    }
+
+    .matrix-label {
+        font-size: 1.125rem;
+    }
+
+    .impact-item {
+        padding: 0.75rem 1rem;
+        font-size: 1.125rem;
+    }
+
+    .gemini-output-box {
+        max-height: 300px;
+        font-size: 1.125rem;
+    }
+}
